@@ -9,7 +9,7 @@ Repository: <absolute path or URL>
 PR: <URL>   Target: <branch>   Base: <sha>   HEAD: <full sha>
 Scope: <FULL | DELTA from <sha>>
 See the change with: <one git diff command>
-Accepted requirements (<source: spec, tickets, issue or PR description>):
+Accepted requirements (<source: spec, tickets, issue or PR description>; include existing support limits and explicit scope exceptions):
 <requirements, pasted>
 <DELTA only: your previous report, the finding ledger and the correction references>
 
@@ -24,6 +24,9 @@ only when it is one of:
 - a concrete defect this change introduced or made reachable;
 - an accepted requirement the change does not meet;
 - a violation of an explicit mandatory repository rule.
+If a finding would require changing a documented guarantee and the accepted scope is ambiguous,
+flag that contract ambiguity explicitly for an owner scope decision instead of assuming the
+expanded guarantee is mandatory; regressions within the retained scope remain must-haves.
 Preferences, speculative improvements, refactors and unrelated baseline issues are out of scope.
 A complete review may find nothing.
 
