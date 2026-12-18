@@ -28,7 +28,7 @@ Resolve provider instances, model IDs and supported options from live capabiliti
 | `claude-sonnet-5-5` | Scoped implementation and routine design alternative | Medium |
 | Mistral Large 4 via Vibe (`mistral-large-4-0-3`) | Bounded factual scouting and scoped implementation | Provider default |
 | `claude-opus-5-5` | Ambiguous design, hard debugging, independent review and red team | Medium, set explicitly |
-| `gpt-6-astra` | Ambiguous design, hard debugging, independent review and red team | High for demanding review; medium otherwise |
+| `gpt-6.3-astra` via Codex | Ambiguous design, hard debugging, independent review and red team | High for demanding review; medium otherwise |
 | `gemini-4-neon` | Ambiguous design, hard debugging, independent review and red team | High for demanding review; medium otherwise |
 | `grok-4.7` | An independent design perspective; scoped work on subscription allocation | Provider default |
 
