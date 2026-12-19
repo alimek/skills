@@ -45,7 +45,7 @@ Done when every requirement is covered by a slice and every blocking edge is exp
 Call `$fan-out` and check live capabilities to pick a recommended **model ID** and **effort** for implementing each ticket.
 
 - Route by remaining **judgment**, complexity, and scope tightness, using estimated size as a secondary signal: tight, well-bounded slices get smaller/cheaper execution models; ambiguous or high-judgment slices get stronger models.
-- Record only the model ID and effort (e.g., `gpt-6.1-sol (low)` or `claude-sonnet-5-5 (medium)`), never a provider instance name, which is resolved live at run time.
+- Record only the model ID and effort (e.g., `gpt-6.2-sol (low)` or `claude-sonnet-5-5 (medium)`), never a provider instance name, which is resolved live at run time.
 - Treat the recorded model as an optional hint for downstream runners (`$spec-run`): if a model is omitted or unavailable at run time, `$spec-run` falls back to `$fan-out` defaults.
 
 Done when every ticket has a model and effort assignment grounded in live capabilities.

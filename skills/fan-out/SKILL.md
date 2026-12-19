@@ -17,22 +17,31 @@ Carry the caller's worker count, model restrictions, independence, budget and wo
 
 This is the single source of model and effort preferences for callers. These are working preferences, not measured quality rankings or a promise of task cost. Choose the cheapest suitable model **and effort** that meet the brief and constraints; subscription availability, token use and retries affect actual cost.
 
-Resolve provider instances, model IDs and supported options from live capabilities under T3's discovery rules. Provider instance names belong to that catalog, not saved prompts. Match the model's creator separately from its hosting provider: two Claude models through different providers are not independent model families.
+## Required providers
+
+Apply these rules to every dispatch, including retries, escalation and fallbacks.
+
+- Run OpenAI models (including Sol and Astra) only through Codex.
+- Run Anthropic models only through Claude.
+- Run all Gemini models (including Neon) only through Antigravity.
+- Use Cursor only for Composer and Grok.
+
+Resolve the provider instance, model ID and supported options from live capabilities under T3's discovery rules. Explicitly select an allowed provider instance at dispatch. If no allowed instance offers the model, treat it as unavailable. Keep instance names out of saved prompts. Count independent families by model creator.
+
+## Model preferences
 
 | Model preference | Fit | Starting effort |
 | --- | --- | --- |
 | Callstack `callstack/Apex` | Tight React Native or Next.js implementation; unlimited allocation when available | Provider default |
 | Cursor `composer-2.5` | Scoped implementation; subscription allocation when available | Provider default |
-| `gpt-6.1-sol` | Fact gathering, scoped implementation, routine design questions | Low for tight work; medium when judgment is needed |
+| `gpt-6.2-sol` | Fact gathering, scoped implementation, routine design questions | Low for tight work; medium when judgment is needed |
 | `claude-haiku-5-5` | Bounded factual scouting and tight execution | Provider default |
 | `claude-sonnet-5-5` | Scoped implementation and routine design alternative | Medium |
 | Mistral Large 4 via Vibe (`mistral-large-4-0-3`) | Bounded factual scouting and scoped implementation | Provider default |
 | `claude-opus-5-5` | Ambiguous design, hard debugging, independent review and red team | Medium, set explicitly |
-| `gpt-6.3-astra` via Codex | Ambiguous design, hard debugging, independent review and red team | High for demanding review; medium otherwise |
+| `gpt-6.3-astra` | Ambiguous design, hard debugging, independent review and red team | High for demanding review; medium otherwise |
 | `gemini-4-neon` | Ambiguous design, hard debugging, independent review and red team | High for demanding review; medium otherwise |
 | `grok-4.7` | An independent design perspective; scoped work on subscription allocation | Provider default |
-
-Select Fable (`claude-fable-5-2`) only when the user explicitly requests it for the task; this restriction also applies to escalation, retries and availability fallbacks.
 
 For implementation, route by how much judgment remains in the brief, not code volume. For factual research, use a cheap scout; interpreting conflicting evidence is a judgment task. For review, consequential design or red team, use the strong judgment models rather than the cheap execution tier. A tight review brief can still require deep judgment.
 
