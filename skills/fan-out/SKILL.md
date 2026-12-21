@@ -36,9 +36,9 @@ Resolve the provider instance, model ID and supported options from live capabili
 | Cursor `composer-2.5` | Scoped implementation; subscription allocation when available | Provider default |
 | `gpt-6.2-sol` | Fact gathering, scoped implementation, routine design questions | Low for tight work; medium when judgment is needed |
 | `claude-haiku-5-5` | Bounded factual scouting and tight execution | Provider default |
-| `claude-sonnet-5-5` | Scoped implementation and routine design alternative | Medium |
+| `claude-sonnet-5-6` | Scoped implementation and routine design alternative | Medium |
 | Mistral Large 4 via Vibe (`mistral-large-4-0-3`) | Bounded factual scouting and scoped implementation | Provider default |
-| `claude-opus-5-5` | Ambiguous design, hard debugging, independent review and red team | Medium, set explicitly |
+| `claude-opus-5-6` | Ambiguous design, hard debugging, independent review and red team | Medium, set explicitly |
 | `gpt-6.3-astra` | Ambiguous design, hard debugging, independent review and red team | High for demanding review; medium otherwise |
 | `gemini-4-neon` | Ambiguous design, hard debugging, independent review and red team | High for demanding review; medium otherwise |
 | `grok-4.7` | An independent design perspective; scoped work on subscription allocation | Provider default |
