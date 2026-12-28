@@ -41,4 +41,14 @@ Ask in your own thread and stay on the task while an essential decision or permi
 
 ## Corrections
 
-A visit caused by review or CI findings is a **correction**. Repair every accepted must-have and add the regression protection it needs. Repair the class, not the instance: before handback, check each finding's sibling cases (other interleavings, branches, inputs) and every other caller of the contract it touches, and fix what shares the defect. For a race, list every asynchronous step that writes the affected state and check each one against every event that can overtake it, a second run of the same step included. Decline a finding only with evidence. After pushing, post a correction update as `$pr-comments` describes, and put its URL in the handoff message. Closing a finding is the independent reviewer's call.
+A visit caused by review or CI findings is a **correction**. Repair every accepted must-have and add the regression protection it needs. Repair the class, not the instance: before handback, check each finding's sibling cases (other interleavings, branches, inputs) and every other caller of the contract it touches, and fix what shares the defect. For a race, list every asynchronous step that writes the affected state and check each one against every event that can overtake it, a second run of the same step included.
+
+**When an area fails again**, or the review requires a **mechanism change**, treat the mechanism as the defect. An area is a file, an invariant or a defect class, and it fails again when a finding you corrected there reopens or your correction there draws a new must-have.
+
+1. Before coding, write down the one cause that area's findings so far share. Findings that share none are separate areas; correct those one by one.
+2. Replace or remove what causes it, so that the cases disappear instead of being listed. Typical moves: one source of truth in place of reconciled copies, the server's answer in place of a client guess, a closed set of values in place of interpreted text, an empty value reported to the user in place of an uncertain one.
+3. Delete the old mechanism in the same correction, and keep its findings as regression cases for the new one.
+
+Another exception, guard or special case on the old mechanism is enough only when the review has not required a mechanism change and your handoff shows why that cause can produce no further case. When the replacement would change the accepted scope or a documented guarantee, ask the owner for the product rule first. The handoff names the shared cause, what was deleted and what replaced it.
+
+Decline a finding only with evidence. After pushing, post a correction update as `$pr-comments` describes, and put its URL in the handoff message. Closing a finding is the independent reviewer's call.
